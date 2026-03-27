@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-shell" id="appShell">
+        <aside class="sidebar">
+            <div class="brand-block">
+                <div class="brand-mark">PP</div>
+                <div>
+                    <h1>PulsePlan</h1>
+                    <p>Habit tracker and daily planner</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-link active" data-view-target="dashboard">Dashboard</button>
+                <button class="nav-link" data-view-target="habits">Habits</button>
+                <button class="nav-link" data-view-target="planner">Planner</button>
+                <button class="nav-link" data-view-target="routines">Routines</button>
+                <button class="nav-link" data-view-target="calendar">Calendar</button>
+                <button class="nav-link" data-view-target="stats">Stats</button>
+                <button class="nav-link" data-view-target="goals">Goals</button>
+                <button class="nav-link" data-view-target="settings">Settings</button>
+            </nav>
+            <div class="sidebar-card">
+                <span class="eyebrow">Today</span>
+                <strong id="sidebarDate"></strong>
+                <p id="sidebarQuote"></p>
+            </div>
+        </aside>
+
+        <main class="main-shell">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Daily productivity system</span>
+                    <h2 id="viewTitle">Dashboard</h2>
+                </div>
+                <div class="topbar-actions">
+                    <button class="chip-button" data-open-modal="habit">Quick habit</button>
+                    <button class="chip-button" data-open-modal="task">Quick task</button>
+                    <button class="primary-button" data-open-modal="focus">Focus mode</button>
+                </div>
+            </header>
+
+            <section class="view active" data-view="dashboard">
+                <div class="hero-grid">
+                    <article class="hero-card">
+                        <div class="hero-copy">
+                            <span class="eyebrow">Home</span>
+                            <h3 id="greetingTitle"></h3>
+                            <p id="greetingSummary"></p>
+                        </div>
+                        <div class="hero-metrics" id="heroMetrics"></div>
+                    </article>
+                    <article class="quote-card">
+                        <span class="eyebrow">Main goal</span>
+                        <div id="mainGoalCard"></div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <section class="panel" id="todayOverview"></section>
+                    <section class="panel" id="focusSection"></section>
+                    <section class="panel" id="upcomingSection"></section>
+                    <section class="panel" id="routineSection"></section>
+                    <section class="panel wide" id="journalSection"></section>
+                    <section class="panel wide">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Weekly momentum</span>
+                                <h3>Habit and task rhythm</h3>
+                            </div>
+                        </div>
+                        <canvas id="dashboardTrendChart"></canvas>
+                    </section>
+                </div>
+            </section>
+
+            <section class="view" data-view="habits">
+                <div class="section-grid two-col">
+                    <article class="panel sticky-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Create habit</span>
+                                <h3>Build consistency</h3>
+                            </div>
+                        </div>
+                        <form id="habitForm" class="form-grid"></form>
+                    </article>
+                    <article class="content-stack">
+                        <div class="stats-row" id="habitStats"></div>
+                        <div class="toolbar">
+                            <input type="search" id="habitSearch" placeholder="Search habits">
+                            <select id="habitFilterCategory"></select>
+                        </div>
+                        <div class="habit-board" id="habitBoard"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" data-view="planner">
+                <div class="planner-toolbar">
+                    <div class="date-switcher">
+                        <button class="icon-button" id="prevDayButton">&larr;</button>
+                        <input type="date" id="plannerDate">
+                        <button class="icon-button" id="nextDayButton">&rarr;</button>
+                    </div>
+                    <div class="toolbar">
+                        <input type="search" id="taskSearch" placeholder="Search tasks">
+                        <select id="taskFilterCategory"></select>
+                        <select id="taskFilterStatus">
+                            <option value="all">All statuses</option>
+                            <option value="open">Open only</option>
+                            <option value="completed">Completed only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="section-grid planner-layout">
+                    <article class="panel sticky-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Task editor</span>
+                                <h3>Plan the day clearly</h3>
+                            </div>
+                        </div>
+                        <form id="taskForm" class="form-grid"></form>
+                    </article>
+                    <article class="content-stack">
+                        <div class="stats-row" id="plannerStats"></div>
+                        <div class="planner-board" id="plannerBoard"></div>
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <span class="eyebrow">Tomorrow</span>
+                                    <h3>Carry unfinished work forward</h3>
+                                </div>
+                                <button class="chip-button" id="carryForwardButton">Copy open tasks</button>
+                            </div>
+                            <div id="overdueList"></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" data-view="routines">
+                <div class="section-grid two-col">
+                    <article class="panel sticky-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Routine builder</span>
+                                <h3>Create repeatable flows</h3>
+                            </div>
+                        </div>
+                        <form id="routineForm" class="form-grid"></form>
+                    </article>
+                    <article class="content-stack">
+                        <div class="stats-row" id="routineStats"></div>
+                        <div id="routineBoard" class="stack"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" data-view="calendar">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">Calendar</span>
+                            <h3 id="calendarLabel"></h3>
+                        </div>
+                        <div class="toolbar">
+                            <button class="icon-button" id="calendarPrev">&larr;</button>
+                            <button class="chip-button" id="calendarToday">Today</button>
+                            <button class="icon-button" id="calendarNext">&rarr;</button>
+                        </div>
+                    </div>
+                    <div class="calendar-shell">
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                        <aside class="calendar-side" id="calendarDetails"></aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" data-view="stats">
+                <div class="stats-row" id="analyticsSummary"></div>
+                <div class="analytics-grid">
+                    <article class="panel">
+                        <div class="panel-header"><h3>30-day performance</h3></div>
+                        <canvas id="performanceChart"></canvas>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h3>Priority mix</h3></div>
+                        <canvas id="priorityChart"></canvas>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h3>Consistency heatmap</h3></div>
+                        <div class="heatmap" id="heatmap"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h3>Insights</h3></div>
+                        <div id="insightList" class="stack"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" data-view="goals">
+                <div class="section-grid two-col">
+                    <article class="panel sticky-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Goal editor</span>
+                                <h3>Connect daily actions to bigger progress</h3>
+                            </div>
+                        </div>
+                        <form id="goalForm" class="form-grid"></form>
+                    </article>
+                    <article class="content-stack" id="goalBoard"></article>
+                </div>
+            </section>
+
+            <section class="view" data-view="settings">
+                <div class="section-grid two-col">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Appearance</span>
+                                <h3>Personalise your workspace</h3>
+                            </div>
+                        </div>
+                        <form id="settingsForm" class="form-grid"></form>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Data</span>
+                                <h3>Keep things safe</h3>
+                            </div>
+                        </div>
+                        <div class="stack">
+                            <button class="chip-button" id="exportDataButton">Export backup</button>
+                            <label class="upload-tile">
+                                <input type="file" id="importDataInput" accept="application/json">
+                                <span>Import backup</span>
+                            </label>
+                            <button class="danger-button" id="resetDemoButton">Reset demo data</button>
+                            <p class="helper-copy">Your data is stored locally in this browser, so the app feels instant and private.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-shell hidden" id="focusModal">
+        <div class="modal-card">
+            <div class="panel-header">
+                <div>
+                    <span class="eyebrow">Focus mode</span>
+                    <h3>Protect the next meaningful block</h3>
+                </div>
+                <button class="icon-button" data-close-modal>&times;</button>
+            </div>
+            <div id="focusModalContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

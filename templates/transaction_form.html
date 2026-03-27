@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Transaction</span>
+        <h1>{{ "Edit Transaction" if transaction else "Add Transaction" }}</h1>
+        <p>Capture real income and expenses with account-level history.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label>
+        <span>Account</span>
+        <select name="account_id" required>
+            {% for account in accounts %}
+                <option value="{{ account.id }}" {% if transaction and transaction.account_id == account.id %}selected{% endif %}>{{ account.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        <span>Type</span>
+        <select name="txn_type" required>
+            {% for value in ['income', 'expense'] %}
+                <option value="{{ value }}" {% if transaction and transaction.txn_type == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Date</span><input type="date" name="txn_date" value="{{ transaction.txn_date.isoformat() if transaction else today_iso }}" required></label>
+    <label><span>Category</span><input type="text" name="category" value="{{ transaction.category if transaction else '' }}" required></label>
+    <label><span>Amount</span><input type="number" name="amount" step="0.01" value="{{ transaction.amount if transaction else '' }}" required></label>
+    <label class="full-span"><span>Note</span><textarea name="note" rows="5">{{ transaction.note if transaction else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if transaction else "Add Transaction" }}</button>
+</form>
+{% endblock %}

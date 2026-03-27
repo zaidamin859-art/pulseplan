@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Business</span>
+        <h1>{{ "Edit Idea" if idea else "Create Idea" }}</h1>
+        <p>Score the ideas that deserve your execution bandwidth.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label><span>Title</span><input type="text" name="title" value="{{ idea.title if idea else '' }}" required></label>
+    <label><span>Category</span><input type="text" name="category" value="{{ idea.category if idea else '' }}" required></label>
+    <label><span>Estimated Startup Cost</span><input type="number" step="0.01" name="estimated_startup_cost" value="{{ idea.estimated_startup_cost if idea else '0' }}"></label>
+    <label>
+        <span>Status</span>
+        <select name="status" required>
+            {% for value in ['exploring', 'validating', 'building', 'paused', 'launched', 'dropped'] %}
+                <option value="{{ value }}" {% if idea and idea.status == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Profit Potential Score</span><input type="number" min="0" max="10" name="profit_potential_score" value="{{ idea.profit_potential_score if idea else 5 }}"></label>
+    <label><span>Difficulty Score</span><input type="number" min="0" max="10" name="difficulty_score" value="{{ idea.difficulty_score if idea else 5 }}"></label>
+    <label><span>Scalability Score</span><input type="number" min="0" max="10" name="scalability_score" value="{{ idea.scalability_score if idea else 5 }}"></label>
+    <label><span>Interest Score</span><input type="number" min="0" max="10" name="interest_score" value="{{ idea.interest_score if idea else 5 }}"></label>
+    <label class="full-span"><span>Description</span><textarea name="description" rows="6" required>{{ idea.description if idea else '' }}</textarea></label>
+    <label class="full-span"><span>Next Step</span><textarea name="next_step" rows="4">{{ idea.next_step if idea else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if idea else "Create Idea" }}</button>
+</form>
+{% endblock %}

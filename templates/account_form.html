@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Finance</span>
+        <h1>{{ "Edit Account" if account else "Create Account" }}</h1>
+        <p>Set the structure for how you want your money tracked.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label><span>Name</span><input type="text" name="name" value="{{ account.name if account else '' }}" required></label>
+    <label>
+        <span>Account Type</span>
+        <select name="account_type" required>
+            {% for value in ['trading', 'bank', 'crypto', 'cash', 'savings', 'other'] %}
+                <option value="{{ value }}" {% if account and account.account_type == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Institution</span><input type="text" name="institution" value="{{ account.institution if account else '' }}"></label>
+    <label><span>Opening Balance</span><input type="number" name="opening_balance" step="0.01" value="{{ account.opening_balance if account else '0' }}"></label>
+    <label class="full-span"><span>Notes</span><textarea name="notes" rows="5">{{ account.notes if account else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if account else "Create Account" }}</button>
+</form>
+{% endblock %}

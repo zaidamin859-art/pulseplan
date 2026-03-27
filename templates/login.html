@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block auth_content %}
+<section class="auth-panel">
+    <div class="hero-copy">
+        <span class="eyebrow">Execution dashboard</span>
+        <h1>Build momentum across money, discipline, and ideas.</h1>
+        <p>Track your financial position, stay accountable to your habits, and rank the business ideas worth building next.</p>
+    </div>
+    <form class="panel form-grid" method="post">
+        <div class="panel-header">
+            <h2>Login</h2>
+            <p>Use your username or email to access your dashboard.</p>
+        </div>
+        <label>
+            <span>Username or Email</span>
+            <input type="text" name="identifier" required>
+        </label>
+        <label>
+            <span>Password</span>
+            <input type="password" name="password" required>
+        </label>
+        <button class="primary-button" type="submit">Enter Momentum OS</button>
+        <p class="auth-link">No account yet? <a href="{{ url_for('register') }}">Create one</a></p>
+    </form>
+</section>
+{% endblock %}

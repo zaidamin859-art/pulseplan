@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Targets</span>
+        <h1>Goals</h1>
+        <p>Track measurable progress across finance, habits, business, and personal growth.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_goal') }}">New Goal</a>
+    </div>
+</section>
+
+{% if goal_rows %}
+    <section class="goal-list">
+        {% for row in goal_rows %}
+            <article class="panel">
+                <div class="account-topline">
+                    <div>
+                        <h2>{{ row.goal.title }}</h2>
+                        <p>{{ row.goal.goal_type.title() }} • {{ row.goal.status.title() }}{% if row.goal.deadline %} • due {{ row.goal.deadline.strftime("%d %b %Y") }}{% endif %}</p>
+                    </div>
+                    <strong>{{ row.goal.current_value }} / {{ row.goal.target_value }} {{ row.goal.unit }}</strong>
+                </div>
+                <div class="progress-bar"><span style="width: {{ row.percentage }}%"></span></div>
+                <div class="mini-stats">
+                    <div><span>Progress</span><strong>{{ row.percentage }}%</strong></div>
+                    <div><span>Linked Reference</span><strong>{{ row.goal.linked_reference or "None" }}</strong></div>
+                </div>
+                <p>{{ row.goal.description or "No description set." }}</p>
+                <div class="row-actions">
+                    <a class="ghost-button" href="{{ url_for('edit_goal', goal_id=row.goal.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete_goal', goal_id=row.goal.id) }}">
+                        <button class="danger-button" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <div class="empty-state">No goals yet. Add a target and turn intention into measured progress.</div>
+{% endif %}
+{% endblock %}

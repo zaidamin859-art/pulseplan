@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Discipline</span>
+        <h1>Habits</h1>
+        <p>Track streaks, consistency, and the habits that drive execution.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_habit') }}">New Habit</a>
+    </div>
+</section>
+
+<section class="stats-grid compact">
+    <article class="stat-card"><span>Daily Score</span><strong>{{ daily_score }}%</strong></article>
+    <article class="stat-card"><span>Weekly Score</span><strong>{{ weekly_score }}%</strong></article>
+    <article class="stat-card"><span>Best Habit</span><strong>{{ best_habit.habit.name if best_habit else '—' }}</strong></article>
+    <article class="stat-card"><span>Worst Habit</span><strong>{{ worst_habit.habit.name if worst_habit else '—' }}</strong></article>
+</section>
+
+{% if habit_cards %}
+    <section class="grid-two">
+        {% for row in habit_cards %}
+            <article class="panel">
+                <div class="account-topline">
+                    <div>
+                        <h2>{{ row.habit.name }}</h2>
+                        <p>{{ row.habit.frequency.title() }} habit{% if row.habit.frequency == 'weekly' %} • target {{ row.habit.target_per_week }} per week{% endif %}</p>
+                    </div>
+                    <strong>{{ row.completion_rate }}%</strong>
+                </div>
+                <div class="mini-stats">
+                    <div><span>Current Streak</span><strong>{{ row.streak }} days</strong></div>
+                    <div><span>Notes</span><strong>{{ row.habit.notes or "None" }}</strong></div>
+                </div>
+                <form class="inline-form" method="post" action="{{ url_for('toggle_habit_entry', habit_id=row.habit.id) }}">
+                    <input type="date" name="entry_date" value="{{ today_iso }}">
+                    <input type="text" name="comment" placeholder="Comment for today">
+                    <button class="primary-button" type="submit">Toggle Today</button>
+                </form>
+                <div class="row-actions">
+                    <a class="ghost-button" href="{{ url_for('edit_habit', habit_id=row.habit.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete_habit', habit_id=row.habit.id) }}">
+                        <button class="danger-button" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <div class="empty-state">No habits yet. Add your first behavior target and start building streaks.</div>
+{% endif %}
+{% endblock %}

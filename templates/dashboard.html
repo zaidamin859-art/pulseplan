@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Dashboard</span>
+        <h1>Execution Command Center</h1>
+        <p>See your money, consistency, and ideas in one operating system.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_transaction') }}">Add Transaction</a>
+        <a class="ghost-button" href="{{ url_for('create_habit') }}">New Habit</a>
+        <a class="ghost-button" href="{{ url_for('create_idea') }}">New Idea</a>
+        <a class="ghost-button" href="{{ url_for('create_goal') }}">New Goal</a>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card"><span>Total Balance</span><strong>{{ total_balance|currency }}</strong></article>
+    <article class="stat-card"><span>Monthly Income</span><strong>{{ monthly_income|currency }}</strong></article>
+    <article class="stat-card"><span>Monthly Expenses</span><strong>{{ monthly_expenses|currency }}</strong></article>
+    <article class="stat-card"><span>Habit Completion</span><strong>{{ completion_rate }}%</strong></article>
+    <article class="stat-card"><span>Current Streak</span><strong>{{ current_streak }} days</strong></article>
+    <article class="stat-card"><span>Total Ideas</span><strong>{{ ideas_total }}</strong></article>
+    <article class="stat-card"><span>Active Goals</span><strong>{{ active_goals }}</strong></article>
+    <article class="stat-card"><span>Weekly Discipline</span><strong>{{ weekly_score }}%</strong></article>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Finance Trend</h2>
+            <p>Monthly net flow across your accounts.</p>
+        </div>
+        <canvas id="financeChart" data-chart='{{ finance_chart|tojson }}'></canvas>
+    </article>
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Habit Completion Trend</h2>
+            <p>Daily completions over the last seven days.</p>
+        </div>
+        <canvas id="habitChart" data-chart='{{ habit_chart|tojson }}'></canvas>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Idea Status Breakdown</h2>
+            <p>How your business ideas are distributed right now.</p>
+        </div>
+        <canvas id="ideaChart" data-chart='{{ idea_chart|tojson }}'></canvas>
+    </article>
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Recent Activity</h2>
+            <p>The latest actions across your system.</p>
+        </div>
+        {% if activities %}
+            <div class="activity-list">
+                {% for activity in activities %}
+                    <div class="activity-item">
+                        <strong>{{ activity.action.replace('_', ' ')|title }}</strong>
+                        <p>{{ activity.details }}</p>
+                        <small>{{ activity.created_at.strftime("%d %b %Y %H:%M") }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">No activity yet. Start by adding an account, habit, or idea.</div>
+        {% endif %}
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Recent Transactions</h2>
+        <p>Latest money movements across all accounts.</p>
+    </div>
+    {% if transactions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for txn in transactions %}
+                        <tr>
+                            <td>{{ txn.txn_date.strftime("%d %b %Y") }}</td>
+                            <td><span class="badge {{ txn.txn_type }}">{{ txn.txn_type }}</span></td>
+                            <td>{{ txn.category }}</td>
+                            <td>{{ txn.amount|currency }}</td>
+                            <td>{{ txn.note or "—" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No transactions yet. Add your first transaction to populate the dashboard.</div>
+    {% endif %}
+</section>
+{% endblock %}

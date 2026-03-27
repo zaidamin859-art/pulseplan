@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Discipline</span>
+        <h1>{{ "Edit Habit" if habit else "Create Habit" }}</h1>
+        <p>Define the standards you want to hold yourself to.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label><span>Name</span><input type="text" name="name" value="{{ habit.name if habit else '' }}" required></label>
+    <label>
+        <span>Frequency</span>
+        <select name="frequency" required>
+            {% for value in ['daily', 'weekly'] %}
+                <option value="{{ value }}" {% if habit and habit.frequency == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Target Per Week</span><input type="number" name="target_per_week" value="{{ habit.target_per_week if habit else 7 }}" min="1"></label>
+    <label class="full-span"><span>Notes or Review Comments</span><textarea name="notes" rows="5">{{ habit.notes if habit else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if habit else "Create Habit" }}</button>
+</form>
+{% endblock %}

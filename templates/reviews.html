@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Reflection</span>
+        <h1>Weekly Review</h1>
+        <p>Capture what worked, what failed, and what matters next.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_review') }}">New Review</a>
+    </div>
+</section>
+
+{% if reviews %}
+    <section class="timeline">
+        {% for review in reviews %}
+            <article class="panel timeline-card">
+                <div class="account-topline">
+                    <div>
+                        <h2>Week of {{ review.week_starting.strftime("%d %b %Y") }}</h2>
+                        <p>Self-rating {{ review.self_rating }}/10</p>
+                    </div>
+                    <div class="row-actions">
+                        <a class="ghost-button" href="{{ url_for('edit_review', review_id=review.id) }}">Edit</a>
+                        <form method="post" action="{{ url_for('delete_review', review_id=review.id) }}">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="review-grid">
+                    <div><h3>Wins</h3><p>{{ review.wins }}</p></div>
+                    <div><h3>Losses</h3><p>{{ review.losses }}</p></div>
+                    <div><h3>Lessons</h3><p>{{ review.lessons }}</p></div>
+                    <div><h3>Focus Next Week</h3><p>{{ review.focus_next_week }}</p></div>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <div class="empty-state">No reviews submitted yet. Build a review rhythm and keep momentum deliberate.</div>
+{% endif %}
+{% endblock %}

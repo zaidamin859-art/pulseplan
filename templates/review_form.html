@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Reflection</span>
+        <h1>{{ "Edit Weekly Review" if review else "Create Weekly Review" }}</h1>
+        <p>Lock in your feedback loop every week.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label><span>Week Starting</span><input type="date" name="week_starting" value="{{ review.week_starting.isoformat() if review else today_iso }}" required></label>
+    <label><span>Self-Rating (1-10)</span><input type="number" name="self_rating" min="1" max="10" value="{{ review.self_rating if review else 7 }}" required></label>
+    <label class="full-span"><span>Wins</span><textarea name="wins" rows="5" required>{{ review.wins if review else '' }}</textarea></label>
+    <label class="full-span"><span>Losses</span><textarea name="losses" rows="5" required>{{ review.losses if review else '' }}</textarea></label>
+    <label class="full-span"><span>Lessons</span><textarea name="lessons" rows="5" required>{{ review.lessons if review else '' }}</textarea></label>
+    <label class="full-span"><span>Focus For Next Week</span><textarea name="focus_next_week" rows="5" required>{{ review.focus_next_week if review else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if review else "Save Review" }}</button>
+</form>
+{% endblock %}

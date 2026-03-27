@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Targets</span>
+        <h1>{{ "Edit Goal" if goal else "Create Goal" }}</h1>
+        <p>Keep progress measurable, visible, and accountable.</p>
+    </div>
+</section>
+
+<form class="panel form-grid" method="post">
+    <label><span>Title</span><input type="text" name="title" value="{{ goal.title if goal else '' }}" required></label>
+    <label>
+        <span>Goal Type</span>
+        <select name="goal_type" required>
+            {% for value in ['finance', 'habits', 'business', 'personal'] %}
+                <option value="{{ value }}" {% if goal and goal.goal_type == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Target Value</span><input type="number" step="0.01" name="target_value" value="{{ goal.target_value if goal else '' }}" required></label>
+    <label><span>Current Progress</span><input type="number" step="0.01" name="current_value" value="{{ goal.current_value if goal else '0' }}"></label>
+    <label><span>Unit</span><input type="text" name="unit" value="{{ goal.unit if goal else '' }}" placeholder="USD, sessions, tasks"></label>
+    <label><span>Deadline</span><input type="date" name="deadline" value="{{ goal.deadline.isoformat() if goal and goal.deadline else '' }}"></label>
+    <label>
+        <span>Status</span>
+        <select name="status">
+            {% for value in ['active', 'completed', 'paused', 'missed'] %}
+                <option value="{{ value }}" {% if goal and goal.status == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label><span>Linked Reference</span><input type="text" name="linked_reference" value="{{ goal.linked_reference if goal else '' }}" placeholder="Account name, habit, idea title"></label>
+    <label class="full-span"><span>Description</span><textarea name="description" rows="5">{{ goal.description if goal else '' }}</textarea></label>
+    <button class="primary-button" type="submit">{{ "Save Changes" if goal else "Create Goal" }}</button>
+</form>
+{% endblock %}

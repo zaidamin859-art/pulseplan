@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Preferences</span>
+        <h1>Settings</h1>
+        <p>Manage your profile, security, and dashboard preferences.</p>
+    </div>
+</section>
+
+<section class="grid-two">
+    <form class="panel form-grid" method="post">
+        <div class="panel-header">
+            <h2>Profile</h2>
+            <p>Update the identity and visual preferences tied to your account.</p>
+        </div>
+        <input type="hidden" name="action" value="profile">
+        <label><span>Username</span><input type="text" name="username" value="{{ current_user.username }}" required></label>
+        <label><span>Email</span><input type="email" name="email" value="{{ current_user.email }}" required></label>
+        <label><span>Accent Color</span><input type="color" name="accent_color" value="{{ current_user.accent_color }}"></label>
+        <label><span>Timezone</span><input type="text" name="timezone" value="{{ current_user.timezone }}"></label>
+        <label><span>Weekly Target</span><input type="number" name="weekly_target" value="{{ current_user.weekly_target }}" min="1"></label>
+        <button class="primary-button" type="submit">Save Profile</button>
+    </form>
+
+    <form class="panel form-grid" method="post">
+        <div class="panel-header">
+            <h2>Password</h2>
+            <p>Change your password with server-side validation.</p>
+        </div>
+        <input type="hidden" name="action" value="password">
+        <label><span>Current Password</span><input type="password" name="current_password" required></label>
+        <label><span>New Password</span><input type="password" name="new_password" required></label>
+        <label><span>Confirm New Password</span><input type="password" name="confirm_password" required></label>
+        <button class="primary-button" type="submit">Change Password</button>
+    </form>
+</section>
+{% endblock %}

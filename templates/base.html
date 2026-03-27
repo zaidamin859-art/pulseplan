@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or "Momentum OS" }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body style="--accent-color: {{ current_user.accent_color if current_user else '#ff6b2c' }};">
+    {% if current_user %}
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div>
+                    <a class="brand" href="{{ url_for('dashboard') }}">
+                        <span class="brand-mark">M</span>
+                        <div>
+                            <strong>Momentum OS</strong>
+                            <small>Personal execution system</small>
+                        </div>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+                        <a href="{{ url_for('accounts') }}" class="{% if request.endpoint in ['accounts', 'create_account', 'edit_account', 'account_detail', 'create_transaction', 'edit_transaction'] %}active{% endif %}">Accounts</a>
+                        <a href="{{ url_for('habits') }}" class="{% if request.endpoint in ['habits', 'create_habit', 'edit_habit'] %}active{% endif %}">Habits</a>
+                        <a href="{{ url_for('ideas') }}" class="{% if request.endpoint in ['ideas', 'create_idea', 'edit_idea'] %}active{% endif %}">Ideas</a>
+                        <a href="{{ url_for('goals') }}" class="{% if request.endpoint in ['goals', 'create_goal', 'edit_goal'] %}active{% endif %}">Goals</a>
+                        <a href="{{ url_for('reviews') }}" class="{% if request.endpoint in ['reviews', 'create_review', 'edit_review'] %}active{% endif %}">Weekly Review</a>
+                        <a href="{{ url_for('settings') }}" class="{% if request.endpoint == 'settings' %}active{% endif %}">Settings</a>
+                    </nav>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="profile-chip">
+                        <span>{{ current_user.username[:1].upper() }}</span>
+                        <div>
+                            <strong>{{ current_user.username }}</strong>
+                            <small>{{ current_user.email }}</small>
+                        </div>
+                    </div>
+                    <a class="ghost-button full-width" href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </aside>
+            <main class="content">
+                {% include "partials/flash.html" %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    {% else %}
+        <main class="auth-shell">
+            {% include "partials/flash.html" %}
+            {% block auth_content %}{% endblock %}
+        </main>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

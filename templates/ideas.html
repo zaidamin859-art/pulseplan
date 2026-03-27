@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Business</span>
+        <h1>Ideas</h1>
+        <p>Score, compare, and prioritize the ventures worth exploring next.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_idea') }}">New Idea</a>
+    </div>
+</section>
+
+<form class="panel filters" method="get">
+    <label>
+        <span>Status</span>
+        <select name="status">
+            <option value="">All</option>
+            {% for value in ['exploring', 'validating', 'building', 'paused', 'launched', 'dropped'] %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ value.title() }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        <span>Sort By</span>
+        <select name="sort">
+            <option value="score" {% if sort == 'score' %}selected{% endif %}>Weighted Score</option>
+            <option value="cost" {% if sort == 'cost' %}selected{% endif %}>Startup Cost</option>
+            <option value="title" {% if sort == 'title' %}selected{% endif %}>Title</option>
+        </select>
+    </label>
+    <button class="ghost-button" type="submit">Apply</button>
+</form>
+
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Top Ranked</h2>
+            <p>Best weighted opportunities based on your scores.</p>
+        </div>
+        {% if top_ideas %}
+            <div class="activity-list">
+                {% for idea in top_ideas %}
+                    <div class="activity-item">
+                        <strong>{{ idea.title }}</strong>
+                        <p>{{ idea.next_step or idea.description[:120] }}</p>
+                        <small>Score {{ idea.weighted_score }} • {{ idea.status.title() }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">No ideas ranked yet.</div>
+        {% endif %}
+    </article>
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Status Breakdown</h2>
+            <p>Portfolio of current idea stages.</p>
+        </div>
+        {% if status_breakdown %}
+            <div class="status-breakdown">
+                {% for status_name, count in status_breakdown %}
+                    <div><span>{{ status_name.title() }}</span><strong>{{ count }}</strong></div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">Create an idea to start the breakdown.</div>
+        {% endif %}
+    </article>
+</section>
+
+{% if ideas %}
+    <div class="table-wrap panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Startup Cost</th>
+                    <th>Score</th>
+                    <th>Next Step</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idea in ideas %}
+                    <tr>
+                        <td>{{ idea.title }}</td>
+                        <td>{{ idea.category }}</td>
+                        <td><span class="badge neutral">{{ idea.status }}</span></td>
+                        <td>{{ idea.estimated_startup_cost|currency }}</td>
+                        <td>{{ idea.weighted_score }}</td>
+                        <td>{{ idea.next_step or "—" }}</td>
+                        <td class="inline-actions">
+                            <a href="{{ url_for('edit_idea', idea_id=idea.id) }}">Edit</a>
+                            <form method="post" action="{{ url_for('delete_idea', idea_id=idea.id) }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">No ideas yet. Add the opportunities you want to evaluate seriously.</div>
+{% endif %}
+{% endblock %}
